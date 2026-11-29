@@ -3,6 +3,7 @@ import cookieParser from "cookie-parser"
 import authRouter from "./routes/opreation/auth.routes.js";
 import productRouter from "./routes/opreation/product.routes.js";
 import binLabelRouter from "./routes/opreation/binLabel.routes.js";
+import clientAuthRouter from "./routes/client/auth.route.js";
 import { errorHandler } from "./middlewares/operation/errorHandler.middleware.js";
 import cors from "cors"
 
@@ -21,6 +22,7 @@ app.use(express.json())
 app.use("/api/operation/auth",authRouter)
 app.use("/api/operation/product",productRouter)
 app.use("/api/operation/bin",binLabelRouter)
+app.use("/api/client/auth", clientAuthRouter)
 
 app.use(errorHandler)
 
