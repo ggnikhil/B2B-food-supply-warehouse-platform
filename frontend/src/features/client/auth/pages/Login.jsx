@@ -1,11 +1,88 @@
-import React from 'react'
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { Eye, EyeOff } from "lucide-react";
 
-const login = () => {
-  return (
-    <div>
-      Login pages client
-    </div>
-  )
-}
+import "../style/login.scss";
 
-export default login
+const Login = () => {
+    const [form, setForm] = useState({ email: "", password: "" });
+    const [showPassword, setShowPassword] = useState(false);
+
+    // TODO: apna logic yaha lagao
+    const loading = false;
+    const error = "";
+
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setForm((prev) => ({ ...prev, [name]: value }));
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        // TODO: login API call
+    };
+
+    return (
+        <div className="client-login-page">
+            <form className="client-login-card" onSubmit={handleSubmit}>
+                <h1 className="client-login-title">Login</h1>
+
+                <div className="client-login-field">
+                    <label className="client-login-label" htmlFor="email">
+                        Email
+                    </label>
+                    <input
+                        id="email"
+                        className="client-login-input"
+                        type="email"
+                        name="email"
+                        value={form.email}
+                        onChange={handleChange}
+                        placeholder="Your email ID"
+                        autoComplete="email"
+                        required
+                    />
+                </div>
+
+                <div className="client-login-field">
+                    <label className="client-login-label" htmlFor="password">
+                        Password
+                    </label>
+                    <div className="client-login-password">
+                        <input
+                            id="password"
+                            className="client-login-input"
+                            type={showPassword ? "text" : "password"}
+                            name="password"
+                            value={form.password}
+                            onChange={handleChange}
+                            placeholder="Password"
+                            autoComplete="current-password"
+                            required
+                        />
+                        <button
+                            type="button"
+                            className="client-login-eye"
+                            aria-label="Show or hide password"
+                            onClick={() => setShowPassword((p) => !p)}
+                        >
+                            {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                        </button>
+                    </div>
+                </div>
+
+                {error && <div className="client-login-error">{error}</div>}
+
+                <button type="submit" className="client-login-btn" disabled={loading}>
+                    {loading ? "Please wait..." : "Login"}
+                </button>
+
+                <p className="client-login-switch">
+                    New here? <Link to="/register">Register</Link>
+                </p>
+            </form>
+        </div>
+    );
+};
+
+export default Login;

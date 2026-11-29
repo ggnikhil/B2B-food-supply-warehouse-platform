@@ -1,0 +1,349 @@
+@use "../../../shared/variables" as *;
+
+/* PAGE */
+
+.client-register {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  height: 100dvh;
+  padding: $space-4;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 8% 6%, rgba($primary, 0.07), transparent 26rem),
+    $page-background;
+  font-family: $font-family-primary;
+}
+
+.client-register *,
+.client-register *::before,
+.client-register *::after {
+  box-sizing: border-box;
+}
+
+/* CARD */
+
+.client-register__panel {
+  display: flex;
+  flex-direction: column;
+  width: min(1040px, 100%);
+  max-height: 100%;
+  overflow: hidden;
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-16;
+  box-shadow: $shadow-6;
+}
+
+.client-register__content {
+  flex: 1;
+  min-height: 0;
+  padding: clamp($space-4, 3vh, $space-8) clamp($space-4, 4vw, $space-10);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+/* HEADER */
+
+.client-register__header {
+  margin-bottom: clamp($space-3, 2vh, $space-5);
+  padding-bottom: clamp($space-3, 2vh, $space-4);
+  border-bottom: 1px solid $border;
+}
+
+.client-register__header h2 {
+  margin: 0;
+  color: $text-primary;
+  font-size: clamp(22px, 3vh, 28px);
+  font-weight: $font-weight-semibold;
+  letter-spacing: -0.6px;
+}
+
+.client-register__header p {
+  margin: $space-1 0 0;
+  color: $text-secondary;
+  font-size: $font-sm;
+}
+
+/* FORM */
+
+.client-register__form {
+  display: grid;
+  gap: clamp($space-3, 2vh, $space-5);
+}
+
+.client-register__section {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.client-register__section legend {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  width: 100%;
+  margin-bottom: $space-3;
+  padding: 0;
+  color: $text-primary;
+  font-size: $font-sm;
+  font-weight: $font-weight-semibold;
+}
+
+.client-register__section legend::before {
+  width: 4px;
+  height: 16px;
+  background-color: $primary;
+  border-radius: $radius-md;
+  content: "";
+}
+
+.client-register__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $space-3 $space-4;
+}
+
+.client-register__section + .client-register__section .client-register__grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* FIELD */
+
+.client-register__field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: $space-2;
+}
+
+.client-register__field--wide {
+  grid-column: 1 / -1;
+}
+
+.client-register__field label {
+  color: $text-primary;
+  font-size: $font-sm;
+  font-weight: $font-weight-medium;
+}
+
+.client-register__field label span {
+  margin-left: 3px;
+  color: $danger;
+}
+
+/* INPUT */
+
+.client-register__field input {
+  width: 100%;
+  height: $input-height;
+  padding-inline: $space-3;
+  color: $text-primary;
+  background-color: $surface;
+  font-family: $font-family-primary;
+  font-size: $font-sm;
+  font-weight: $font-weight-regular;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.client-register__field input::placeholder {
+  color: $text-muted;
+}
+
+.client-register__field input:focus {
+  border-color: $primary;
+  box-shadow: 0 0 0 2px rgba($primary, 0.12);
+}
+
+.client-register__field input:disabled {
+  color: $text-muted;
+  background-color: $page-background;
+  cursor: not-allowed;
+}
+
+.client-register__field--wide input {
+  height: 56px;
+}
+
+.client-register__prefix {
+  width: 100%;
+}
+
+/* PASSWORD */
+
+.client-register__password-wrap {
+  position: relative;
+}
+
+.client-register__password-wrap input {
+  padding-right: 44px;
+}
+
+.client-register__toggle {
+  position: absolute;
+  top: 50%;
+  right: $space-3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: $text-secondary;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.client-register__toggle:hover {
+  color: $primary;
+}
+
+/* ERROR */
+
+.client-register__error {
+  margin: 0;
+  padding: $space-2 $space-3;
+  color: $danger;
+  background-color: rgba($danger, 0.06);
+  border: 1px solid rgba($danger, 0.35);
+  border-radius: $radius-md;
+  font-size: $font-sm;
+}
+
+/* SUBMIT */
+
+.client-register__submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  min-width: 300px;
+  height: $button-height;
+  padding-inline: $space-6;
+  color: $surface;
+  background: $gradient-primary;
+  border: 0;
+  border-radius: $radius-md;
+  box-shadow: 0 7px 16px rgba($primary, 0.2);
+  font-family: $font-family-primary;
+  font-size: $font-sm;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    opacity 0.18s ease;
+}
+
+.client-register__submit:hover {
+  box-shadow: 0 10px 20px rgba($primary, 0.26);
+  transform: translateY(-1px);
+}
+
+.client-register__submit:focus-visible {
+  outline: 3px solid $primary-tint;
+  outline-offset: 3px;
+}
+
+.client-register__submit:disabled {
+  opacity: 0.6;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* LOGIN AND TERMS */
+
+.client-register__login,
+.client-register__terms {
+  margin: 0;
+  font-size: $font-xs;
+  text-align: center;
+}
+
+.client-register__login {
+  color: $text-secondary;
+}
+
+.client-register__login a {
+  color: $primary;
+  font-weight: $font-weight-semibold;
+  text-decoration: none;
+}
+
+.client-register__login a:hover {
+  color: $primary-hover;
+  text-decoration: underline;
+}
+
+.client-register__terms {
+  color: $text-muted;
+  line-height: 1.6;
+}
+
+.client-register__terms a {
+  color: $text-secondary;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: $laptop) {
+  .client-register__panel {
+    width: min(920px, 100%);
+  }
+}
+
+@media (max-width: $tablet) {
+  .client-register__grid,
+  .client-register__section + .client-register__section .client-register__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: $mobile) {
+  .client-register {
+    padding: $space-2;
+  }
+
+  .client-register__panel {
+    border-radius: $radius-md;
+  }
+
+  .client-register__grid,
+  .client-register__section + .client-register__section .client-register__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .client-register__submit {
+    justify-self: stretch;
+    min-width: 0;
+  }
+}
+
+@media (max-height: 760px) {
+  .client-register__field input {
+    height: 38px;
+  }
+
+  .client-register__field--wide input {
+    height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-register * {
+    transition: none !important;
+  }
+}
