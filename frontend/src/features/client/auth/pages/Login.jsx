@@ -1,14 +1,16 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Link,useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
+import { useAuthClient } from "../hook/useAuthClient";
 
 import "../style/login.scss";
 
 const Login = () => {
     const [form, setForm] = useState({ email: "", password: "" });
     const [showPassword, setShowPassword] = useState(false);
+    const navigate = useNavigate()
+    const {handleLogin } = useAuthClient()
 
-    // TODO: apna logic yaha lagao
     const loading = false;
     const error = "";
 
@@ -17,10 +19,18 @@ const Login = () => {
         setForm((prev) => ({ ...prev, [name]: value }));
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async(e) => {
         e.preventDefault();
-        // TODO: login API call
+        
+        const res = await handleLogin(form)
+        
+        if(res.success == true){
+            navigate("/")
+            setForm({ email: "", password: "" })
+        }
     };
+
+    if (loading) return <main><h1>Loading.......</h1></main>;
 
     return (
         <div className="client-login-page">
