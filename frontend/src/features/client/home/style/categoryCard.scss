@@ -1,0 +1,284 @@
+@use "../../../shared/variables" as *;
+
+
+$card-width: 205px; // sirf is component ka size, global me nahi chahiye
+
+.grid {
+    width: 100%;
+    padding: $space-5 0;
+    font-family: $font-family-primary;
+    padding: 0px 80px;
+
+    .heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: $space-4;
+
+        .heading-left {
+            display: flex;
+            align-items: center;
+            gap: $space-3;
+
+            .heading-img {
+                width: 62px;
+                height: 62px;
+                border-radius: $radius-xl;
+                overflow: hidden;
+                background: $success-soft;
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                }
+            }
+
+            h1 {
+                font-size: $font-size-18;
+                font-weight: $font-weight-bold;
+                color: $text-primary;
+                margin: 0;
+            }
+
+            p {
+                font-size: $font-size-7;
+                color: $text-secondary;
+                margin: $space-1 0 0;
+            }
+        }
+
+        .heading-right {
+            display: flex;
+            align-items: center;
+            gap: $space-3;
+
+            .arrow {
+                width: 42px;
+                height: 42px;
+                border-radius: $radius-circle;
+                border: 1px solid $color-fdc9d1;
+                background: $surface;
+                color: $primary;
+                font-size: $font-xl;
+                line-height: 1;
+                cursor: pointer;
+
+                &:hover {
+                    background: $primary-soft;
+                }
+            }
+
+            .seeall {
+                height: 48px;
+                padding: 0 $space-5;
+                border: none;
+                border-radius: $radius-pill;
+                background: $primary-soft;
+                color: $primary;
+                font-size: $font-size-7;
+                font-weight: $font-weight-medium;
+                cursor: pointer;
+
+                &:hover {
+                    background: $primary-tint;
+                }
+            }
+        }
+    }
+
+    .productlist {
+        display: flex;
+        gap: $space-6;
+        overflow-x: auto;
+        scrollbar-width: none;
+        cursor: pointer;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    .productcard {
+        flex: 0 0 $card-width;
+        width: $card-width;
+
+        .productimg {
+            position: relative;
+            height: $card-width;
+            border: 1px solid $border;
+            border-radius: $radius-lg;
+            background: $surface;
+            overflow: hidden;
+
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                transition: transform 0.3s ease;
+
+                &:hover {
+                    transform: scale(1.03);
+                }
+            }
+
+
+
+            .badge {
+                position: absolute;
+                top: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                padding: $space-1 $space-3;
+                background: $surface;
+                color: $color-6c42c1;
+                font-size: $font-size-3;
+                font-weight: $font-weight-semibold;
+                border-radius: 0 0 $radius-md $radius-md;
+                white-space: nowrap;
+                z-index: 2;
+            }
+
+            .veg {
+                position: absolute;
+                left: $space-3;
+                bottom: $space-3;
+                width: 16px;
+                height: 16px;
+                border: 1.5px solid $success;
+                border-radius: $radius-sm;
+                background: $surface;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                i {
+                    width: 8px;
+                    height: 8px;
+                    border-radius: $radius-circle;
+                    background: $success;
+                }
+            }
+
+            .addbtn {
+                position: absolute;
+                right: $space-2;
+                bottom: $space-2;
+                width: 90px;
+                height: 36px;
+                border: 1px solid $primary;
+                border-radius: $radius-md;
+                background: $surface;
+                color: $primary;
+                font-size: $font-sm;
+                font-weight: $font-weight-bold;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: $space-2;
+
+                &:hover {
+                    background: $primary-soft;
+                }
+
+                span {
+                    font-size: $font-xs;
+                    align-self: flex-start;
+                }
+            }
+        }
+
+        .productdetail {
+            padding-top: $space-3;
+
+            .productname {
+                font-size: $font-size-7;
+                font-weight: $font-weight-semibold;
+                color: $text-primary;
+                line-height: 1.4;
+                min-height: 42px;
+            }
+
+            .productwightandrating {
+                display: flex;
+                align-items: center;
+                gap: $space-2;
+                margin-top: $space-2;
+
+                .weight {
+                    padding: $space-1 $space-2;
+                    background: $color-e8eaf5;
+                    border-radius: $radius-sm;
+                    font-size: $font-xs;
+                    font-weight: $font-weight-medium;
+                    color: $color-333333;
+                }
+
+                .rating {
+                    font-size: $font-size-5;
+                    font-weight: $font-weight-semibold;
+                    color: $text-primary;
+
+                    span {
+                        font-weight: $font-weight-regular;
+                        color: $text-muted;
+                    }
+                }
+
+                .line {
+                    flex: 1;
+                    border-bottom: 1px dotted $color-d6d6d6;
+                }
+            }
+
+            .pracing {
+                margin-top: $space-3;
+
+                .price {
+                    font-size: $font-lg;
+                    font-weight: $font-weight-bold;
+                    color: $text-primary;
+                }
+
+                .priceperkg {
+                    font-size: $font-xs;
+                    color: $text-muted;
+                    margin-top: $space-1;
+                }
+            }
+
+            .bestrate {
+                display: inline-block;
+                margin-top: $space-2;
+                padding: $space-1 $space-2;
+                background: $success-soft;
+                color: $success;
+                font-size: $font-xs;
+                font-weight: $font-weight-semibold;
+                border-radius: $radius-sm;
+            }
+        }
+    }
+}
+
+.productlist {
+    display: flex;
+    flex-wrap: nowrap; // sab cards ek hi line me
+    gap: $space-6;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none; // Firefox
+    -ms-overflow-style: none; // purana Edge
+
+    &::-webkit-scrollbar {
+        // Chrome, Brave, Safari
+        display: none;
+    }
+}
+
+.productcard {
+    flex: 0 0 $card-width; // card shrink nahi hoga
+    width: $card-width;
+}

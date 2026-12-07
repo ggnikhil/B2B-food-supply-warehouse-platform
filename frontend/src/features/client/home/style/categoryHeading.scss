@@ -1,0 +1,81 @@
+@use "../../../shared/variables" as *;
+
+.heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $space-4;
+    padding: 0 80px;
+    font-family: $font-family-primary;
+
+    .heading-left {
+        display: flex;
+        align-items: center;
+        gap: $space-3;
+
+        .heading-img {
+            width: 62px;
+            height: 62px;
+            border-radius: $radius-xl;
+            overflow: hidden;
+            background: $success-soft;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+
+        h1 {
+            font-size: $font-size-18;
+            font-weight: $font-weight-bold;
+            color: $text-primary;
+            margin: 0;
+        }
+
+        p {
+            font-size: $font-size-7;
+            color: $text-secondary;
+            margin: $space-1 0 0;
+        }
+    }
+
+    .heading-right {
+        display: flex;
+        align-items: center;
+        gap: $space-3;
+
+        .arrow {
+            width: 42px;
+            height: 42px;
+            border-radius: $radius-circle;
+            border: 1px solid $color-fdc9d1;
+            background: $surface;
+            color: $primary;
+            font-size: $font-xl;
+            line-height: 1;
+            cursor: pointer;
+
+            &:hover {
+                background: $primary-soft;
+            }
+        }
+
+        .seeall {
+            height: 48px;
+            padding: 0 $space-5;
+            border: none;
+            border-radius: $radius-pill;
+            background: $primary-soft;
+            color: $primary;
+            font-size: $font-size-7;
+            font-weight: $font-weight-medium;
+            cursor: pointer;
+
+            &:hover {
+                background: $primary-tint;
+            }
+        }
+    }
+}
