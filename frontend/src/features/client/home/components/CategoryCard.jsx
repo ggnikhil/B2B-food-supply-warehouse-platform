@@ -1,36 +1,39 @@
 import React from 'react'
 import "../style/categoryCard.scss"
+import { useSelector } from 'react-redux'
 
-const CategoryCard = (categories) => {
+const CategoryCard = ({ category }) => {
+    const { productClient } = useSelector((state) => state.homeProduct)
 
-    
+    const products = productClient.filter(
+        (p) => p.classification.category === category.key
+    )
+
     return (
         <div className='productlist'>
-            <div className='productcard'>
-                <div className='productimg'>
-                    <span className='badge'>1200+ recent buyers</span>
-                    <img src="https://assets.hyperpure.com/data/images/products/c1133a39d6333777dd2525fee65d6895.webp" alt="" />
-                    <span className='veg'><i></i></span>
-                    <button className='addbtn'>ADD <span>+</span></button>
-                </div>
-
-                <div className='productdetail'>
-                    <div className='productname'>Fresh Paneer (Medium Fat), 1 Kg</div>
-
-                    <div className='productwightandrating'>
-                        <div className='weight'>1 kg</div>
-                        <div className='rating'>★ 4.6 <span>(618)</span></div>
-                        <div className='line'></div>
+            {products.map((item) => (
+                <div className='productcard' key={item._id}>
+                    <div className='productimg'>
+                        <img src={item.media.thumbnail} alt={item.displayName} />
+                        <button className='addbtn'>ADD <span>+</span></button>
                     </div>
 
-                    <div className='pracing'>
-                        <div className='price'>₹324</div>
-                        <div className='priceperkg'>₹324/kg</div>
-                    </div>
+                    <div className='productdetail'>
+                        <div className='productname'>{item.displayName}</div>
 
-                    <div className='bestrate'>₹320/kg Best rate</div>
+                        <div className='productwightandrating'>
+                            <div className='weight'>{item.packaging.packSize}</div>
+                            <div className='rating'>
+                                ★ {item.rating.ratingValue} <span>({item.rating.ratingCount})</span>
+                            </div>
+                        </div>
+
+                        <div className='pracing'>
+                            <div className='price'>₹{item.pricing.sellingPrice}</div>
+                        </div>
+                    </div>
                 </div>
-            </div>
+            ))}
         </div>
     )
 }

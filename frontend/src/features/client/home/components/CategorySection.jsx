@@ -9,7 +9,6 @@ import { useSelector } from "react-redux"
 const CategorySection = () => {
 
     const productClient = useSelector((state) => state.homeProduct.productClient)
-    console.log(productClient)
 
     const { handleFetchAllProduct } = useHome()
 
@@ -20,6 +19,8 @@ const CategorySection = () => {
 
         fetchproduct()
     }, [])
+
+
     return (
         <div className='grid'>
             {categories.map((cat) => (

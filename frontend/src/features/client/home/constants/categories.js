@@ -18,5 +18,4 @@ export const categories = [
     { key: "RICE_PRODUCTS", title: "Rice & Rice Products", subtitle: "basmati, poha, idli rice", image: "https://ik.imagekit.io/nikhil29/supplyX/Gemini_Generated_Image_atomqeatomqeatom.png?updatedAt=1795497617585" },
     { key: "FISH_SEAFOOD", title: "Fish, Prawns & Seafood", subtitle: "frozen fish & prawns", image: "https://ik.imagekit.io/nikhil29/supplyX/Gemini_Generated_Image_s0r1fds0r1fds0r1.png?updatedAt=1795497677440" },
     { key: "MUTTON_DUCK", title: "Mutton, Duck & Lamb", subtitle: "mutton, duck, keema", image: "https://ik.imagekit.io/nikhil29/supplyX/Gemini_Generated_Image_5xj8ji5xj8ji5xj8.png?updatedAt=1795497703185" },
-    { key: "MENU_ADDONS", title: "Your Menu Add-ons", subtitle: "custom food solutions", image: "https://ik.imagekit.io/nikhil29/supplyX/Gemini_Generated_Image_y5p5zyy5p5zyy5p5.png?updatedAt=1795496342913" },
 ]

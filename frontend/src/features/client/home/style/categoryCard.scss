@@ -5,7 +5,7 @@ $card-width: 205px; // sirf is component ka size
 .productlist {
     display: flex;
     flex-wrap: nowrap;
-    gap: $space-6;
+    gap: $space-9;
     overflow-x: auto;
     scroll-behavior: smooth;
     scrollbar-width: none;
@@ -20,6 +20,7 @@ $card-width: 205px; // sirf is component ka size
 .productcard {
     flex: 0 0 $card-width;
     width: $card-width;
+    margin-bottom: 100px;
 
     .productimg {
         position: relative;
