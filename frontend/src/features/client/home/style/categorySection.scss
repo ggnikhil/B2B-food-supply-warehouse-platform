@@ -1,0 +1,7 @@
+@use "../../../shared/variables" as *;
+
+.grid {
+    width: 100%;
+    font-family: $font-family-primary;
+    padding: 100px 100px;
+}

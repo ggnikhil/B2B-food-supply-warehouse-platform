@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import StoriesFromPartners from "../components/StoriesFromPartners";
-import CategoryCard from "../components/CategoryCard";
 import { ChevronRight } from "lucide-react";
 import "../style/homepage.scss";
 import HomeSlider from "../components/HomeSlider";
+import CategorySection from "../components/CategorySection";
 
 const exploreData = [
   { id: 1, tag: "", img: "https://ik.imagekit.io/nikhil29/supplyX/explore%20section%20images/expore%20image%201.jpg" },
@@ -59,8 +59,8 @@ const Homepage = () => {
       </div>
         
       <StoriesFromPartners />
-
-      <CategoryCard />
+        
+        <CategorySection />
 
     </div>
   );
