@@ -1,38 +1,33 @@
-import React, { useRef } from 'react'
+import React, { useRef, useState, useEffect } from 'react'
+import axios from "axios"
 import "../style/categoryCard.scss"
+import CategoryHeading from './CategoryHeading'
 
 const CategoryCard = () => {
-    const listRef = useRef(null)
 
-    const scroll = (direction) => {
-        const list = listRef.current
-        if (!list) return
-        // 3 card ke barabar scroll (card 205px + gap 24px = 229px)
-        list.scrollBy({ left: direction * 229 * 3, behavior: 'smooth' })
-    }
+    const [product, setproduct] = useState([])
+
+    useEffect(() => {
+
+        async function getProduct() {
+            const response = await axios.get("http://localhost:3000/api/operation/product/FetchAllProduct")
+
+            setproduct(response.data.products)
+        }
+
+        getProduct()
+    }, [])
+
+    console.log(product)
+
+
+
 
     return (
         <div className='grid'>
-            <div className='heading'>
-                <div className='heading-left'>
-                    <div className='heading-img'>
-                        <img src="https://ik.imagekit.io/nikhil29/supplyX/Gemini_Generated_Image_axfghtaxfghtaxfg.png?updatedAt=1795496747675" alt="fresh" />
-                    </div>
+            <CategoryHeading />
 
-                    <div>
-                        <h1>Fresh Dairy</h1>
-                        <p>paneer, fresh cheese & curd</p>
-                    </div>
-                </div>
-
-                <div className='heading-right'>
-                    <button className='arrow' onClick={() => scroll(-1)}>&#8249;</button>
-                    <button className='arrow' onClick={() => scroll(1)}>&#8250;</button>
-                    <button className='seeall'>See all →</button>
-                </div>
-            </div>
-
-            <div className='productlist' ref={listRef}>
+            <div className='productlist' >
                 <div className='productcard'>
                     <div className='productimg'>
                         <span className='badge'>1200+ recent buyers</span>

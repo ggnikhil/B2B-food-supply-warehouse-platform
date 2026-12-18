@@ -56,8 +56,8 @@ const StoriesFromPartners = () => {
         )}
 
         <div className="stories-track" ref={trackRef} onScroll={updateArrows}>
-          {storiesData.map((item) => (
-            <div key={item.id} className="story-card" style={{ background: item.bg }}>
+          {storiesData.map((item,index) => (
+            <div key={`${item.id}-${index}`} className="story-card" style={{ background: item.bg }}>
               <div className="story-head">
                 <div className="story-logo">
                   <img src={item.photo} alt={item.person} loading="lazy" />

@@ -1,4 +1,4 @@
-import { productMasterModel } from "../../models/operation/productMaster.model.js";
+import { PRODUCT_CATEGORIES, productMasterModel } from "../../models/operation/productMaster.model.js";
 
 export async function getCustomerProductById(req,res,next) {
     const productId = req.params.productId
@@ -73,5 +73,34 @@ export async function getSearchCustomerProducts(req, res, next) {
     })
   } catch (error) {
     next(error)
+  }
+}
+
+export async function getCustomerProductsByCategory(req, res, next) {
+  try {
+    const category = (req.params.category || "").trim().toUpperCase()
+
+    if (!PRODUCT_CATEGORIES.includes(category)) {
+      return res.status(400).json({
+        success: false,
+        message: "A valid category is required",
+        categories: PRODUCT_CATEGORIES,
+      })
+    }
+
+    const products = await productMasterModel.find({
+      "classification.category": category,
+      "status.active": true,
+      "status.isDeleted": false,
+    })
+
+    return res.status(200).json({
+      success: true,
+      category,
+      count: products.length,
+      products,
+    })
+  } catch (error) {
+    return next(error)
   }
 }

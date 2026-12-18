@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from "react";
-import Category from "../components/Category";
 import StoriesFromPartners from "../components/StoriesFromPartners";
 import CategoryCard from "../components/CategoryCard";
 import { ChevronRight } from "lucide-react";
 import "../style/homepage.scss";
-import CategoryHeading from "../components/CategoryHeading";
+import HomeSlider from "../components/HomeSlider";
 
 const exploreData = [
   { id: 1, tag: "", img: "https://ik.imagekit.io/nikhil29/supplyX/explore%20section%20images/expore%20image%201.jpg" },
@@ -22,38 +21,11 @@ const trustedBrandData = [
 ]
 
 const Homepage = () => {
-  const [currentSlide, setCurrentSlide] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % 3);
-    }, 3000);
-
-    return () => clearInterval(interval);
-  }, []);
 
   return (
     <div className="homepage">
-      <div className="home-slider-wrapper">
-        <div
-          className="home-slider"
-          style={{ transform: `translateX(-${currentSlide * 100}%)` }}
-        >
-          <div className="home-slide slide-1">
-            <img src="/slider1.png" alt="Banner 1" />
-          </div>
-
-          <div className="home-slide slide-2">
-            <img src="/slider2.png" alt="Banner 2" />
-          </div>
-
-          <div className="home-slide slide-3">
-            <img src="/slider3.png" alt="Banner 3" />
-          </div>
-        </div>
-      </div>
-
-      <Category />
+      
+      <HomeSlider />
 
       <div className="explore-section">
         <h2 className="explore-title">Explore more</h2>
@@ -88,7 +60,7 @@ const Homepage = () => {
         
       <StoriesFromPartners />
 
-      <CategoryHeading />
+      <CategoryCard />
 
     </div>
   );
