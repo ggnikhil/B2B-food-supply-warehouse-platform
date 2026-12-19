@@ -1,0 +1,335 @@
+@use "../../../shared/variables" as *;
+
+$font-round: "Lexend", "OurLexend", sans-serif;
+
+.pd-page {
+    margin-top: 100px;
+    font-family: $font-round;
+    background: $surface;
+    min-height: 100vh;
+    padding: 24px 16px 60px;
+    color: $text-primary;
+
+    .pd-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        align-items: flex-start;
+        gap: 48px;
+    }
+
+    .pd-left {
+        flex: 0 0 48%;
+        max-width: 48%;
+        position: sticky;
+        top: 120px;
+    }
+
+    .pd-right {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .pd-imagebox {
+        position: relative;
+        height: 420px;
+        border: 1px solid $border;
+        border-radius: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: $surface;
+
+        img {
+            max-width: 80%;
+            max-height: 85%;
+            object-fit: contain;
+        }
+
+        .pd-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid $border;
+            background: $surface;
+            color: $primary;
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+            box-shadow: $shadow-1;
+
+            &.left {
+                left: 16px;
+            }
+
+            &.right {
+                right: 16px;
+            }
+
+            &:hover {
+                background: $primary-soft;
+            }
+        }
+    }
+
+    .pd-thumbs {
+        display: flex;
+        gap: 14px;
+        margin-top: 16px;
+
+        .pd-thumb {
+            width: 80px;
+            height: 80px;
+            border: 1px solid $border;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            background: $surface;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                padding: 6px;
+                box-sizing: border-box;
+            }
+
+            &.active {
+                border: 2px solid $primary;
+            }
+        }
+    }
+
+    .pd-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        .pd-meta-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pd-veg {
+            width: 18px;
+            height: 18px;
+            border: 2px solid $success-dark;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            i {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: $success-dark;
+            }
+        }
+
+        .pd-buyers {
+            font-size: 13px;
+            color: $color-6c42c1;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .pd-meta-right {
+            display: flex;
+            gap: 12px;
+        }
+
+        .pd-iconbtn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid $border;
+            background: $surface;
+            font-size: 18px;
+            color: $text-primary;
+            cursor: pointer;
+
+            &:hover {
+                background: $page-background;
+            }
+        }
+    }
+
+    .pd-title {
+        font-size: 28px;
+        font-weight: $font-weight-bold;
+        color: $navy;
+        line-height: 1.3;
+        margin: 22px 0 14px;
+    }
+
+    .pd-weightrating {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+
+        .pd-weight {
+            padding: 4px 10px;
+            background: $color-e8eaf5;
+            color: $navy;
+            font-size: 15px;
+            font-weight: $font-weight-semibold;
+            border-radius: 6px;
+        }
+
+        .pd-divider {
+            width: 1px;
+            height: 22px;
+            background: $color-d6d6d6;
+        }
+
+        .pd-rating {
+            padding: 3px 10px;
+            background: $success-dark;
+            color: $surface;
+            font-size: 13px;
+            font-weight: $font-weight-bold;
+            border-radius: 6px;
+        }
+
+        .pd-ratingcount {
+            font-size: 12px;
+            color: $text-secondary;
+        }
+    }
+
+    .pd-pricebox {
+        margin-top: 24px;
+        padding: 18px 24px;
+        border: 1px solid $border;
+        border-radius: 24px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+
+        .pd-price {
+            font-size: 28px;
+            font-weight: $font-weight-bold;
+            color: $navy;
+        }
+
+        .pd-perkg {
+            margin-top: 4px;
+            font-size: 18px;
+            color: $text-secondary;
+        }
+
+        .pd-qtywrap {
+            text-align: center;
+        }
+
+        .pd-qty {
+            width: 170px;
+            height: 44px;
+            border: 1px solid $primary;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: $shadow-2;
+            overflow: hidden;
+
+            button {
+                width: 48px;
+                height: 100%;
+                border: none;
+                background: $primary-soft;
+                color: $primary;
+                font-size: 22px;
+                cursor: pointer;
+
+                &:hover {
+                    background: $primary-tint;
+                }
+            }
+
+            span {
+                flex: 1;
+                text-align: center;
+                font-size: 16px;
+                font-weight: $font-weight-medium;
+            }
+        }
+
+        .pd-minqty {
+            margin-top: 8px;
+            font-size: 14px;
+            color: $text-secondary;
+        }
+    }
+
+    .pd-highlights {
+        margin-top: 28px;
+        border: 1px solid $border;
+        border-radius: 28px;
+        overflow: hidden;
+
+        h2 {
+            margin: 0;
+            padding: 28px 32px;
+            font-size: 24px;
+            font-weight: $font-weight-semibold;
+            color: $navy;
+            background: linear-gradient(180deg, $page-background, $surface);
+        }
+
+        .pd-table {
+            padding: 4px 32px 28px;
+        }
+
+        .pd-row {
+            display: flex;
+            padding: 9px 0;
+            font-size: 16px;
+        }
+
+        .pd-label {
+            width: 50%;
+            font-weight: $font-weight-semibold;
+            color: $navy;
+        }
+
+        .pd-value {
+            width: 50%;
+            color: $text-secondary;
+        }
+    }
+}
+
+// Tablet / mobile: ek ke niche ek
+@media (max-width: 768px) {
+    .pd-page {
+        .pd-container {
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .pd-left {
+            flex: none;
+            max-width: 100%;
+            width: 100%;
+            position: static;
+        }
+
+        .pd-right {
+            width: 100%;
+        }
+
+        .pd-imagebox {
+            height: 300px;
+        }
+
+        .pd-title {
+            font-size: 22px;
+        }
+    }
+}
