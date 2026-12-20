@@ -4,7 +4,7 @@ import { authenticateClientMiddleware } from "../../middlewares/client/auth.midd
 
 const clientProductRouter = express.Router()
 
-clientProductRouter.post("/productId/:productId",authenticateClientMiddleware,getCustomerProductById)
+clientProductRouter.get("/productId/:productId",getCustomerProductById)
 clientProductRouter.post("/brand",authenticateClientMiddleware,getCustomerProductByBrand)
 clientProductRouter.post("/search",authenticateClientMiddleware,getSearchCustomerProducts)
 clientProductRouter.get("/category/:category", getCustomerProductsByCategory)

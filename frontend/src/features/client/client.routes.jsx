@@ -3,7 +3,7 @@ import Login from "./auth/pages/login";
 import Register from "./auth/pages/Register.jsx";
 import { Children } from "react";
 import Homepage from "./home/pages/Homepage.jsx";
-import ProductDetailPage from "./home/pages/ProductDetailPage.jsx";
+import ProductDetailPage from "./product/pages/ProductDetailPage.jsx"
 
 export const clientRoutes = [
     {
@@ -25,7 +25,7 @@ export const clientRoutes = [
             },
             {
                 path:"/product/:productId",
-                element:<ProductDetailPage />
+                element :<ProductDetailPage />
             }
         ]
     }

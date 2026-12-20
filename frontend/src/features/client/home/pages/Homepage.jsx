@@ -4,6 +4,7 @@ import { ChevronRight } from "lucide-react";
 import "../style/homepage.scss";
 import HomeSlider from "../components/HomeSlider";
 import CategorySection from "../components/CategorySection";
+import Category from "../components/Category";
 
 const exploreData = [
   { id: 1, tag: "", img: "https://ik.imagekit.io/nikhil29/supplyX/explore%20section%20images/expore%20image%201.jpg" },
@@ -26,6 +27,8 @@ const Homepage = () => {
     <div className="homepage">
       
       <HomeSlider />
+
+      <Category />
 
       <div className="explore-section">
         <h2 className="explore-title">Explore more</h2>

@@ -129,6 +129,14 @@ $font-round: "Lexend", "OurLexend", sans-serif;
                 border-radius: 50%;
                 background: $success-dark;
             }
+
+            &.nonveg {
+                border-color: $danger;
+
+                i {
+                    background: $danger;
+                }
+            }
         }
 
         .pd-buyers {
@@ -210,11 +218,32 @@ $font-round: "Lexend", "OurLexend", sans-serif;
         display: flex;
         align-items: flex-start;
         justify-content: space-between;
+        gap: 16px;
 
         .pd-price {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
             font-size: 28px;
             font-weight: $font-weight-bold;
             color: $navy;
+
+            .pd-mrp {
+                font-size: 16px;
+                font-weight: $font-weight-regular;
+                color: $text-muted;
+                text-decoration: line-through;
+            }
+
+            .pd-off {
+                font-size: 12px;
+                font-weight: $font-weight-semibold;
+                color: $info;
+                background: $info-soft;
+                padding: 2px 8px;
+                border-radius: 4px;
+            }
         }
 
         .pd-perkg {
@@ -260,11 +289,31 @@ $font-round: "Lexend", "OurLexend", sans-serif;
             }
         }
 
-        .pd-minqty {
-            margin-top: 8px;
+        .pd-addbtn {
+            margin-top: 10px;
+            width: 170px;
+            height: 44px;
+            border: none;
+            border-radius: 10px;
+            background: $primary;
+            color: $surface;
+            font-family: inherit;
             font-size: 14px;
-            color: $text-secondary;
+            font-weight: $font-weight-semibold;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+
+            &:hover {
+                background: $primary-hover;
+            }
         }
+    }
+
+    .pd-desc {
+        margin: 20px 0 0;
+        font-size: 15px;
+        line-height: 1.6;
+        color: $text-secondary;
     }
 
     .pd-highlights {
@@ -305,7 +354,6 @@ $font-round: "Lexend", "OurLexend", sans-serif;
     }
 }
 
-// Tablet / mobile: ek ke niche ek
 @media (max-width: 768px) {
     .pd-page {
         .pd-container {
@@ -330,6 +378,10 @@ $font-round: "Lexend", "OurLexend", sans-serif;
 
         .pd-title {
             font-size: 22px;
+        }
+
+        .pd-pricebox {
+            flex-direction: column;
         }
     }
 }

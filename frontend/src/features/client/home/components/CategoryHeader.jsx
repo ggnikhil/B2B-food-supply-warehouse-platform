@@ -2,6 +2,10 @@ import React from 'react'
 import "../style/categoryHeader.scss"
 
 const CategoryHeader = ({ category, onPrev, onNext }) => {
+
+    function handleClick(data){
+        console.log(category)
+    }
     return (
         <div className='heading'>
             <div className='heading-left'>
@@ -18,7 +22,7 @@ const CategoryHeader = ({ category, onPrev, onNext }) => {
             <div className='heading-right'>
                 <button className='arrow' onClick={onPrev}>&#8249;</button>
                 <button className='arrow' onClick={onNext}>&#8250;</button>
-                <button className='seeall'>See all →</button>
+                <button onClick={(category)=>{handleClick(category)}} className='seeall'>See all →</button>
             </div>
         </div>
     )
