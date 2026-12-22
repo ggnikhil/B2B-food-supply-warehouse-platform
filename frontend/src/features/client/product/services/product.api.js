@@ -11,3 +11,8 @@ export async function getClientProductById(data) {
     return res.data.product
 
 }
+
+export async function getClientcategoryProduct(data) {
+    const res = await productApiInstance.get(`/category/${data}`)
+    return res.data
+}

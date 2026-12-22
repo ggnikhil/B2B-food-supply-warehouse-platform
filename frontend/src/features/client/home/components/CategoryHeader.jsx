@@ -1,10 +1,15 @@
 import React from 'react'
 import "../style/categoryHeader.scss"
+import axios from "axios"
+import { useNavigate } from 'react-router-dom'
 
 const CategoryHeader = ({ category, onPrev, onNext }) => {
 
-    function handleClick(data){
-        console.log(category)
+    const navigate = useNavigate()
+
+    async function handleClick(data){
+        console.log(category.key)
+        navigate(`/category/${category.key}`)
     }
     return (
         <div className='heading'>

@@ -9,4 +9,5 @@ clientProductRouter.post("/brand",authenticateClientMiddleware,getCustomerProduc
 clientProductRouter.post("/search",authenticateClientMiddleware,getSearchCustomerProducts)
 clientProductRouter.get("/category/:category", getCustomerProductsByCategory)
 
+
 export default clientProductRouter
