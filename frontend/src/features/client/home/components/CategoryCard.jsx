@@ -27,11 +27,8 @@ const CategoryCard = ({ category, listRef }) => {
                 const perUnit = qty ? (pricing.sellingPrice / qty).toFixed(2) : null
 
                 return (
-                    <div
-                        className='productcard'
-                        key={item._id}
-                        onClick={() => handleClick(item)}
-                    >
+                    <div className='productcard' key={item._id}
+                        onClick={() => handleClick(item)} >
                         <div className='productimg'>
                             {item.prepTime && (
                                 <span className='badge'>Prep time: {item.prepTime}</span>

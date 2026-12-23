@@ -1,0 +1,70 @@
+@use "../../../shared/variables" as *;
+
+$card-width: 260px;
+$columns: 4;
+$column-gap: 28px;
+$navbar-space: 100px;
+$font-round: "Lexend", $font-family-primary;
+
+.category-page {
+    box-sizing: border-box;
+    max-width: $columns * $card-width + ($columns - 1) * $column-gap + 2 * $space-4;
+    margin: 0 auto;
+    padding: $navbar-space $space-4 $space-6;
+    font-family: $font-round;
+}
+
+.category-title {
+    margin: 0 0 $space-6;
+    font-size: $font-size-18;
+    font-weight: $font-weight-semibold;
+    color: $text-primary;
+}
+
+.productgrid {
+    display: grid;
+    grid-template-columns: repeat($columns, $card-width);
+    gap: $space-10 $column-gap;
+    overflow-x: auto;
+
+    .productcard {
+        width: $card-width;
+        margin-bottom: 0;
+
+        .productimg {
+            height: $card-width;
+
+            .badge { font-size: $font-size-5; }
+
+            .veg {
+                width: $font-size-10;
+                height: $font-size-10;
+
+                i { width: $font-size-1; height: $font-size-1; }
+            }
+
+            .addbtn {
+                width: 96px;
+                height: 38px;
+                font-size: $font-size-7;
+            }
+        }
+
+        .productdetail {
+            .productname { font-size: $font-size-9; min-height: 50px; }
+
+            .productwightandrating {
+                .weight, .rating { font-size: $font-sm; }
+                .rating .count { font-size: $font-size-5; }
+                .rating .star { width: $font-size-9; height: $font-size-9; font-size: $font-size-2; }
+            }
+
+            .pracing {
+                .price { font-size: $font-size-13; }
+                .priceperkg { font-size: $font-sm; }
+            }
+
+            .bestrate { font-size: $font-sm; }
+        }
+    }
+}

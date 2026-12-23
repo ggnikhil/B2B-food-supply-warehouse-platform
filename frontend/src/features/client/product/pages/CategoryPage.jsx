@@ -1,25 +1,38 @@
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
 import { useParams } from 'react-router-dom'
-import { useCategory } from '../hook/useCategory'
 import { useSelector } from 'react-redux'
+import { useCategory } from '../hook/useCategory'
+import ProductCard from '../components/ProductCard'
+import '../style/categoryPage.scss'
 
 const CategoryPage = () => {
-    const {category} = useParams()
-    const product = useSelector((state) => state.clientCategory.categoryProduct.products)
-    console.log(product)
+  const { category } = useParams()
+  const { categoryProduct, loading, error } = useSelector((state) => state.clientCategory)
+  const { handleGetClientcategoryProduct } = useCategory()
+  const products = categoryProduct?.products
 
-    const {handleGetClientcategoryProduct} = useCategory()
+  useEffect(() => {
+    handleGetClientcategoryProduct(category)
+  }, [category])
 
-    useEffect(()=>{
-        async function fetchproduct(){
-            const res = await handleGetClientcategoryProduct(category)
-        }
-        fetchproduct()
-    },[])
-    
+  const title = category.toLowerCase().split('_')
+    .map((w) => w[0].toUpperCase() + w.slice(1))
+    .join(' ')
+
+  let content
+  if (loading) content = <p>Loading...</p>
+  else if (error) content = <p>{error}</p>
+  else if (!products?.length) content = <p>Is category me abhi products nahi hain.</p>
+  else content = (
+    <div className='productgrid'>
+      {products.map((item) => <ProductCard key={item._id} item={item} />)}
+    </div>
+  )
+
   return (
-    <div>
-      CategoryPage.jsx
+    <div className='category-page'>
+      <h1 className='category-title'>{title}</h1>
+      {content}
     </div>
   )
 }
