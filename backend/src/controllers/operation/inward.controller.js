@@ -3,10 +3,10 @@ import { binLocationLabelModel } from "../../models/operation/binLabel.model.js"
 import { productMasterModel } from "../../models/operation/productMaster.model.js";
 import mongoose from "mongoose";
 
-export async function createInward(req, res, next) {
+export async function createInwardController(req, res, next) {
     try {
         const user = req.user
-        const { vendorName, invoiceNumber, vehicleNumber, status, items,receivedBy } = req.body
+        const { vendorName, invoiceNumber, vehicleNumber, status, items, receivedBy } = req.body
 
         const checkProduct = await productMasterModel.findOne({ productId: items.productId })
 
@@ -23,6 +23,20 @@ export async function createInward(req, res, next) {
             return res.status(404).json({
                 success: false,
                 message: `Incorrect Bin Location ${items.binLocation}`
+            })
+        }
+
+        if (items.receivedQty > items.invoiceQty) {
+            return res.status(400).json({
+                success: false,
+                message: "Received quantity cannot exceed invoice quantity"
+            })
+        }
+
+        if (items.damagedQty > items.invoiceQty) {
+            return res.status(400).json({
+                success: false,
+                message: "Damage quantity cannot exceed invoice quantity"
             })
         }
 
@@ -46,7 +60,7 @@ export async function createInward(req, res, next) {
                 invoiceNumber: inwardRecords.invoiceNumber,
                 vehicleNumber: inwardRecords.vehicleNumber,
                 status: inwardRecords.status,
-                receivedBy:user.userId,
+                receivedBy: user.userId,
                 items: {
                     productId: checkProduct.productId,
                     productName: checkProduct.productName,
@@ -55,7 +69,7 @@ export async function createInward(req, res, next) {
                     invoiceQty: inwardRecords.items.invoiceQty,
                     receivedQty: inwardRecords.items.receivedQty,
                     damagedQty: inwardRecords.items.damagedQty,
-                    binDetail:{checkBinLoaction},
+                    binDetail: { checkBinLoaction },
                     batchNo: inwardRecords.items.batchNo,
                     expiryDate: inwardRecords.items.expiryDate
                 },
@@ -63,6 +77,23 @@ export async function createInward(req, res, next) {
             }
         })
 
+    } catch (err) {
+        next(err);
+    }
+}
+
+export async function getAllInwardRecordController(req, res, next) {
+    try {
+        const inwardRecords = await inwardModel
+            .find()
+            .populate("receivedBy", "userId name")
+            .sort({ createdAt: -1 });
+
+        return res.status(200).json({
+            success: true,
+            count: inwardRecords.length,
+            inwardRecords
+        });
     } catch (err) {
         next(err);
     }

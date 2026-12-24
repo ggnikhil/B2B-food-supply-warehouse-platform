@@ -38,10 +38,10 @@ export const authorizationmidleware = (...role) => {
     return (req, res, next) =>{
         const user = req.user
 
-        if(user.role !== role){
+        if (!user || !role.includes(user.role)) {
             return res.status(403).json({
                 success:false,
-                message:`Access denied, Only ${role} can access`
+                message:`Access denied, only ${role.join(" or ")} can access`
             })
         }
 
