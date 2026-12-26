@@ -1,82 +1,99 @@
 import { inwardModel } from "../../models/operation/inwardProductSchema.model.js";
 import { binLocationLabelModel } from "../../models/operation/binLabel.model.js";
 import { productMasterModel } from "../../models/operation/productMaster.model.js";
-import mongoose from "mongoose";
+import { inventoryModel } from "../../models/operation/inventory.model.js";
+
+const warehouseCode = "MUM3";
 
 export async function createInwardController(req, res, next) {
     try {
-        const user = req.user
-        const { vendorName, invoiceNumber, vehicleNumber, status, items, receivedBy } = req.body
+        const user = req.user;
+        const { vendorName, invoiceNumber, vehicleNumber, items,receivedBy } = req.body;
 
-        const checkProduct = await productMasterModel.findOne({ productId: items.productId })
-
-        if (!checkProduct) {
-            return res.status(404).json({
-                success: false,
-                message: `Incorrect Product Id ${items.productId}`,
-            })
+        if (!items) {
+            return res.status(400).json({ success: false, message: "Items required" });
         }
 
-        const checkBinLoaction = await binLocationLabelModel.findOne({ binCode: items.binLocation })
+        const invoiceQty = Number(items.invoiceQty);
+        const receivedQty = Number(items.receivedQty);
+        const damagedQty = Number(items.damagedQty || 0);
 
-        if (!checkBinLoaction) {
-            return res.status(404).json({
-                success: false,
-                message: `Incorrect Bin Location ${items.binLocation}`
-            })
+        if (![invoiceQty, receivedQty, damagedQty].every((n) => Number.isInteger(n) && n >= 0) ||
+            receivedQty > invoiceQty || damagedQty > receivedQty) {
+            return res.status(400).json({ success: false, message: "Invalid quantity" });
         }
 
-        if (items.receivedQty > items.invoiceQty) {
-            return res.status(400).json({
-                success: false,
-                message: "Received quantity cannot exceed invoice quantity"
-            })
+        const product = await productMasterModel.findOne({ productId: items.productId });
+        if (!product) {
+            return res.status(404).json({ success: false, message: `Incorrect Product Id ${items.productId}` });
         }
 
-        if (items.damagedQty > items.invoiceQty) {
-            return res.status(400).json({
-                success: false,
-                message: "Damage quantity cannot exceed invoice quantity"
-            })
+        const bin = await binLocationLabelModel.findOne({ binCode: items.binLocation });
+
+        if (!bin) {
+            return res.status(404).json({ success: false, message: `Incorrect Bin Location ${items.binLocation}` });
         }
 
-        const inwardRecords = await inwardModel.create({
+        if (bin.zone !== product.classification?.zone) {
+            return res.status(400).json({ success: false, message: "Bin zone does not match product zone" });
+        }
+
+        const inward = await inwardModel.create({
             vendorName,
             invoiceNumber,
             vehicleNumber,
-            items: {
-                ...items,
-                binLocation: checkBinLoaction._id
-            },
-            receivedBy: user?._id
-        })
+            items: { ...items, binLocation: bin._id },
+            receivedBy: user._id
+        });
+
+        try {
+            const key = { productId: product.productId, warehouseCode };
+            const slot = { binCode: bin.binCode, batchNo: items.batchNo || "NA" };
+            const qty = receivedQty - damagedQty;
+
+            const result = await inventoryModel.updateOne(
+                { ...key, bins: { $elemMatch: slot } },
+                { $inc: { "bins.$.stock.onHand": qty } }
+            );
+
+            if (result.matchedCount === 0) {
+                await inventoryModel.updateOne(
+                    { ...key, bins: { $not: { $elemMatch: slot } } },
+                    { $push: { bins: { ...slot, expiryDate: items.expiryDate, stock: { onHand: qty } } } },
+                    { upsert: true, runValidators: true }
+                );
+            }
+        } catch (err) {
+            await inward.deleteOne();
+            throw err;
+        }
 
         return res.status(201).json({
             success: true,
             message: "Product Inward Successfully",
             inwardDetails: {
-                grnNumber: inwardRecords.grnNumber,
-                vendorName: inwardRecords.vendorName,
-                invoiceNumber: inwardRecords.invoiceNumber,
-                vehicleNumber: inwardRecords.vehicleNumber,
-                status: inwardRecords.status,
+                grnNumber: inward.grnNumber,
+                vendorName: inward.vendorName,
+                invoiceNumber: inward.invoiceNumber,
+                vehicleNumber: inward.vehicleNumber,
+                status: inward.status,
                 receivedBy: user.userId,
                 items: {
-                    productId: checkProduct.productId,
-                    productName: checkProduct.productName,
-                    brand: checkProduct.brand,
-                    category: checkProduct.classification?.category,
-                    invoiceQty: inwardRecords.items.invoiceQty,
-                    receivedQty: inwardRecords.items.receivedQty,
-                    damagedQty: inwardRecords.items.damagedQty,
-                    binDetail: { checkBinLoaction },
-                    batchNo: inwardRecords.items.batchNo,
-                    expiryDate: inwardRecords.items.expiryDate
+                    productId: product.productId,
+                    productName: product.productName,
+                    brand: product.brand,
+                    category: product.classification?.category,
+                    invoiceQty: inward.items.invoiceQty,
+                    receivedQty: inward.items.receivedQty,
+                    damagedQty: inward.items.damagedQty,
+                    binCode: bin.binCode,
+                    batchNo: inward.items.batchNo,
+                    expiryDate: inward.items.expiryDate
                 },
-                createdAt: inwardRecords.createdAt
+                createdAt: inward.createdAt,
+                receivedBy:user.userId
             }
-        })
-
+        });
     } catch (err) {
         next(err);
     }

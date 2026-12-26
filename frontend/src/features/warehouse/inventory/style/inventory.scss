@@ -1,0 +1,141 @@
+@use "../../../shared/variables" as *;
+
+.inventory-page {
+    display: flex;
+    flex-direction: column;
+    gap: $space-6;
+    font-family: $font-family-primary;
+    color: $text-primary;
+
+    h2 {
+        margin-bottom: $space-3;
+        font-size: $font-base;
+        font-weight: $font-weight-semibold;
+    }
+
+    input,
+    select,
+    button {
+        font: inherit;
+        font-size: $font-sm;
+    }
+}
+
+.inventory-search {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+
+    &__row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: $space-3;
+    }
+
+    &__or {
+        line-height: $button-height;
+        color: $text-secondary;
+        font-size: $font-sm;
+    }
+}
+
+.inventory-field {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+    width: 260px;
+    max-width: 100%;
+    font-size: $font-xs;
+    font-weight: $font-weight-medium;
+
+    &--warehouse {
+        width: 320px;
+    }
+
+    input,
+    select {
+        height: $input-height;
+        padding: 0 $space-3;
+        color: $text-primary;
+        background: $surface;
+        border: 1px solid $border;
+        border-radius: $radius-md;
+
+        &:focus {
+            outline: 2px solid $success;
+            outline-offset: 1px;
+        }
+    }
+}
+
+.inventory-search__row .inventory-btn {
+    height: $button-height;
+}
+
+.inventory-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+}
+
+.inventory-btn {
+    padding: 8px $space-4;
+    color: $surface;
+    background: $success;
+    border: 0;
+    border-radius: $radius-sm;
+    font-weight: $font-weight-medium;
+    cursor: pointer;
+
+    &:hover {
+        background: $success-dark;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $success-dark;
+        outline-offset: 2px;
+    }
+}
+
+.inventory-table {
+    overflow-x: auto;
+    border: 1px solid $border;
+    border-radius: $radius-md;
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: $font-sm;
+    }
+
+    th,
+    td {
+        padding: $space-3 $space-4;
+        text-align: left;
+        white-space: nowrap;
+        border-bottom: 1px solid $border;
+    }
+
+    th {
+        color: $text-secondary;
+        background: $page-background;
+        font-size: $font-xs;
+        font-weight: $font-weight-medium;
+    }
+
+    tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    td[data-col="type"],
+    td[data-col="status"] {
+        color: $success-dark;
+        font-weight: $font-weight-medium;
+    }
+
+    td[data-col="productName"] {
+        min-width: 280px;
+        white-space: normal;
+    }
+}
